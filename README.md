@@ -57,16 +57,3 @@ python scripts/07_compute_timepoint_cosine_distances.py --help
 ```
 
 See `docs/embedding_cluster_workflow.md` for the cluster embedding workflow.
-
-## Tests
-
-```bash
-python -m unittest discover -s tests
-```
-
-Before committing, preview exactly what Git would add:
-
-```bash
-git status --short
-git add -n .
-```
