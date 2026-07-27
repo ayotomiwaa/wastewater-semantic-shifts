@@ -1,11 +1,9 @@
 # Wastewater Semantic Shift
 
-Research code for measuring temporal change in wastewater viral sequence
-composition using DNA language-model embeddings and cosine similarity. The
+Measuring temporal change in wastewater viral sequence
+composition using DNA language-model embeddings and cosine similarity. This
 repository contains the reusable pipeline, configuration, cluster wrappers, and
-tests. Raw reads, reference sequences, embeddings, metadata, and generated
-results remain local and are excluded from Git.
-
+tests.
 ## Pipeline
 
 The scripts are numbered in approximate execution order:
