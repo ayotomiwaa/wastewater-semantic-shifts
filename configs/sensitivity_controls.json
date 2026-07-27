@@ -1,0 +1,172 @@
+{
+  "experiment_id": "sensitivity_controls",
+  "description": "Pure-control sensitivity panel for DNABERT-2 semantic-shift diagnostics.",
+  "random_seed": 20260619,
+  "synthetic_reference": {
+    "genome_length": 5000,
+    "alphabet": "ACGT"
+  },
+  "read_simulation": {
+    "read_length": 150,
+    "samples_per_month": 3,
+    "reads_per_sample": 2000
+  },
+  "embedding_chunks": {
+    "reads_per_chunk": 1000,
+    "chunk_prefix": "sensitivity_controls_chunk"
+  },
+  "panels": [
+    {
+      "panel_id": "genome_wide",
+      "display_name": "Genome-wide",
+      "kind": "intervals",
+      "intervals": [[0, 5000]]
+    },
+    {
+      "panel_id": "spike_only",
+      "display_name": "Spike-like region",
+      "kind": "intervals",
+      "intervals": [[2800, 4500]]
+    },
+    {
+      "panel_id": "rbd_only",
+      "display_name": "RBD-like region",
+      "kind": "intervals",
+      "intervals": [[3500, 4100]]
+    },
+    {
+      "panel_id": "mutation_window",
+      "display_name": "VOC mutation windows",
+      "kind": "mutation_sites",
+      "source_variants": ["delta_like", "omicron_like"],
+      "site_interval": [2800, 4500],
+      "window_radius": 90
+    }
+  ],
+  "variants": [
+    {
+      "variant_id": "reference",
+      "display_name": "Reference",
+      "mutation_fraction": 0.0
+    },
+    {
+      "variant_id": "delta_like",
+      "display_name": "Delta-like",
+      "mutation_fraction": 0.0,
+      "explicit_mutations": [
+        215, 480, 910, 1305, 1822, 2460, 2875, 3012, 3125, 3250, 3385, 3478,
+        3565, 3650, 3742, 3821, 3910, 4022, 4140, 4285, 4390, 4510, 4688, 4872
+      ]
+    },
+    {
+      "variant_id": "omicron_like",
+      "display_name": "Omicron-like",
+      "mutation_fraction": 0.0,
+      "explicit_mutations": [
+        120, 305, 520, 845, 1120, 1455, 1710, 2045, 2330, 2765, 2890, 2965,
+        3038, 3095, 3142, 3198, 3248, 3292, 3340, 3388, 3435, 3484, 3532, 3578,
+        3622, 3665, 3710, 3755, 3804, 3846, 3892, 3940, 3988, 4035, 4082, 4130,
+        4175, 4224, 4270, 4318, 4362, 4410, 4458, 4505, 4555, 4610, 4680, 4755,
+        4828, 4915
+      ]
+    }
+  ],
+  "months": [
+    {
+      "month": "GW_REF",
+      "panel_id": "genome_wide",
+      "panel_label": "Genome-wide",
+      "condition_group": "reference",
+      "condition_label": "Genome-wide | Reference",
+      "mixture": {"reference": 100, "delta_like": 0, "omicron_like": 0}
+    },
+    {
+      "month": "GW_DELTA",
+      "panel_id": "genome_wide",
+      "panel_label": "Genome-wide",
+      "condition_group": "delta_like",
+      "condition_label": "Genome-wide | Delta-like",
+      "mixture": {"reference": 0, "delta_like": 100, "omicron_like": 0}
+    },
+    {
+      "month": "GW_OMICRON",
+      "panel_id": "genome_wide",
+      "panel_label": "Genome-wide",
+      "condition_group": "omicron_like",
+      "condition_label": "Genome-wide | Omicron-like",
+      "mixture": {"reference": 0, "delta_like": 0, "omicron_like": 100}
+    },
+    {
+      "month": "SP_REF",
+      "panel_id": "spike_only",
+      "panel_label": "Spike-like region",
+      "condition_group": "reference",
+      "condition_label": "Spike-like region | Reference",
+      "mixture": {"reference": 100, "delta_like": 0, "omicron_like": 0}
+    },
+    {
+      "month": "SP_DELTA",
+      "panel_id": "spike_only",
+      "panel_label": "Spike-like region",
+      "condition_group": "delta_like",
+      "condition_label": "Spike-like region | Delta-like",
+      "mixture": {"reference": 0, "delta_like": 100, "omicron_like": 0}
+    },
+    {
+      "month": "SP_OMICRON",
+      "panel_id": "spike_only",
+      "panel_label": "Spike-like region",
+      "condition_group": "omicron_like",
+      "condition_label": "Spike-like region | Omicron-like",
+      "mixture": {"reference": 0, "delta_like": 0, "omicron_like": 100}
+    },
+    {
+      "month": "RBD_REF",
+      "panel_id": "rbd_only",
+      "panel_label": "RBD-like region",
+      "condition_group": "reference",
+      "condition_label": "RBD-like region | Reference",
+      "mixture": {"reference": 100, "delta_like": 0, "omicron_like": 0}
+    },
+    {
+      "month": "RBD_DELTA",
+      "panel_id": "rbd_only",
+      "panel_label": "RBD-like region",
+      "condition_group": "delta_like",
+      "condition_label": "RBD-like region | Delta-like",
+      "mixture": {"reference": 0, "delta_like": 100, "omicron_like": 0}
+    },
+    {
+      "month": "RBD_OMICRON",
+      "panel_id": "rbd_only",
+      "panel_label": "RBD-like region",
+      "condition_group": "omicron_like",
+      "condition_label": "RBD-like region | Omicron-like",
+      "mixture": {"reference": 0, "delta_like": 0, "omicron_like": 100}
+    },
+    {
+      "month": "MW_REF",
+      "panel_id": "mutation_window",
+      "panel_label": "VOC mutation windows",
+      "condition_group": "reference",
+      "condition_label": "Mutation windows | Reference",
+      "mixture": {"reference": 100, "delta_like": 0, "omicron_like": 0}
+    },
+    {
+      "month": "MW_DELTA",
+      "panel_id": "mutation_window",
+      "panel_label": "VOC mutation windows",
+      "condition_group": "delta_like",
+      "condition_label": "Mutation windows | Delta-like",
+      "mixture": {"reference": 0, "delta_like": 100, "omicron_like": 0}
+    },
+    {
+      "month": "MW_OMICRON",
+      "panel_id": "mutation_window",
+      "panel_label": "VOC mutation windows",
+      "condition_group": "omicron_like",
+      "condition_label": "Mutation windows | Omicron-like",
+      "mixture": {"reference": 0, "delta_like": 0, "omicron_like": 100}
+    }
+  ]
+}

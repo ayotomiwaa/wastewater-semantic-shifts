@@ -1,0 +1,61 @@
+{
+  "experiment_id": "dry_run",
+  "description": "Small synthetic wastewater read simulation for pipeline dry run.",
+  "random_seed": 20260617,
+  "synthetic_reference": {
+    "genome_length": 5000,
+    "alphabet": "ACGT"
+  },
+  "read_simulation": {
+    "read_length": 150,
+    "samples_per_month": 2,
+    "reads_per_sample": 1000
+  },
+  "embedding_chunks": {
+    "reads_per_chunk": 1000,
+    "chunk_prefix": "dry_run_chunk"
+  },
+  "variants": [
+    {
+      "variant_id": "reference",
+      "display_name": "Reference",
+      "mutation_fraction": 0.0
+    },
+    {
+      "variant_id": "alpha",
+      "display_name": "Alpha",
+      "mutation_fraction": 0.006
+    },
+    {
+      "variant_id": "delta",
+      "display_name": "Delta",
+      "mutation_fraction": 0.012
+    }
+  ],
+  "months": [
+    {
+      "month": "M1",
+      "mixture": {
+        "reference": 90,
+        "alpha": 10,
+        "delta": 0
+      }
+    },
+    {
+      "month": "M2",
+      "mixture": {
+        "reference": 50,
+        "alpha": 45,
+        "delta": 5
+      }
+    },
+    {
+      "month": "M3",
+      "mixture": {
+        "reference": 10,
+        "alpha": 30,
+        "delta": 60
+      }
+    }
+  ]
+}

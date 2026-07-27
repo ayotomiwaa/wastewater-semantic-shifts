@@ -1,0 +1,59 @@
+# Python caches and tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Local environments and editor state
+.venv/
+venv/
+env/
+.conda/
+.env
+.env.*
+!.env.example
+.idea/
+.vscode/
+*.swp
+*~
+
+# Raw data, derived data, and generated results
+data/
+metadata/
+simulated_reads/
+outputs/
+results/
+logs/
+
+# Common scientific data artifacts outside the standard directories
+*.fasta
+*.fasta.gz
+*.fa
+*.fa.gz
+*.fastq
+*.fastq.gz
+*.fq
+*.fq.gz
+*.npy
+*.npz
+*.pkl
+*.pickle
+*.parquet
+*.h5
+*.hdf5
+*.pt
+*.pth
+*.ckpt
+
+# Cluster and local runtime files
+slurm-*.out
+*.log
+*.err
+*.pid
+.DS_Store
+
+# Keep only code and lightweight reproducibility assets under version control:
+# scripts/, slurm/, configs/, docs/, tests/, and top-level project files.

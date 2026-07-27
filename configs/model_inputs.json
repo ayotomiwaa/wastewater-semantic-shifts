@@ -1,0 +1,56 @@
+{
+  "dnabert": {
+    "model_id": "zhihan1996/DNA_bert_6",
+    "input_transform": "overlapping_kmers",
+    "kmer_size": 6,
+    "token_pooling": "attention_mask_mean",
+    "max_length": 512,
+    "padding_side": "right",
+    "trust_remote_code": true,
+    "access": "huggingface"
+  },
+  "dnabert2": {
+    "model_id": "zhihan1996/DNABERT-2-117M",
+    "input_transform": "raw_sequence",
+    "token_pooling": "attention_mask_mean",
+    "max_length": 128,
+    "padding_side": "right",
+    "trust_remote_code": true,
+    "attention_backend": "pytorch",
+    "access": "huggingface"
+  },
+  "modernbert_dna": {
+    "model_id": "RaphaelMourad/ModernBert-DNA-v1-37M-virus",
+    "input_transform": "raw_sequence",
+    "token_pooling": "attention_mask_max",
+    "max_length": 512,
+    "padding_side": "right",
+    "trust_remote_code": true,
+    "access": "huggingface"
+  },
+  "mistral_dna": {
+    "model_id": "RaphaelMourad/Mistral-DNA-v1-422M-hg38",
+    "input_transform": "raw_sequence",
+    "token_pooling": "attention_mask_max",
+    "max_length": 512,
+    "padding_side": "left",
+    "trust_remote_code": true,
+    "access": "huggingface"
+  },
+  "vir2vec": {
+    "model_id": null,
+    "input_transform": "raw_sequence",
+    "token_pooling": "attention_mask_max",
+    "max_length": 4096,
+    "padding_side": "left",
+    "access": "local_checkpoint_required",
+    "checkpoint_env_var": "VIR2VEC_MODEL_PATH"
+  },
+  "kmer_spectrum": {
+    "model_id": null,
+    "input_transform": "normalized_kmer_frequencies",
+    "kmer_size": 4,
+    "normalization": "l1",
+    "access": "local"
+  }
+}
